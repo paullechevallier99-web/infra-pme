@@ -6,10 +6,11 @@ datastore_id     = "local-lvm"
 bridge           = "vmbr1"
 vlan_id          = 19
 gateway          = "172.31.19.254"
-dns_servers      = ["9.9.9.9"]
+dns_servers      = ["1.1.1.1","8.8.8.8"]
 
 vms = {
   edge   = { id = 996, ip = "172.31.19.2", cpu = 1, mem = 1024, disk = 10 }
+  edge2  = { id = 990, ip = "172.31.19.6", cpu = 1, mem = 1024, disk = 10 }
   apps   = { id = 997, ip = "172.31.19.3", cpu = 2, mem = 2048, disk = 20 }
   obs    = { id = 998, ip = "172.31.19.4", cpu = 2, mem = 2048, disk = 20 }
   backup = { id = 999, ip = "172.31.19.5", cpu = 1, mem = 1024, disk = 40 }

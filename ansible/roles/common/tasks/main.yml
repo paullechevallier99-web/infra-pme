@@ -1,3 +1,13 @@
+- name: Configurer les serveurs DNS
+  ansible.builtin.copy:
+    dest: /etc/resolv.conf
+    content: |
+      # Géré par Ansible (rôle common)
+      {% for s in dns_servers %}
+      nameserver {{ s }}
+      {% endfor %}
+    mode: "0644"
+
 - name: Installer les paquets de base
   ansible.builtin.apt:
     name: "{{ common_base_packages }}"

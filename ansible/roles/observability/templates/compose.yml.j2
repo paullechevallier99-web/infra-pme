@@ -36,9 +36,9 @@ services:
       - ./blackbox.yml:/etc/blackbox/blackbox.yml:ro
       - ./ca.crt:/certs/ca.crt:ro
     extra_hosts:
-      - "vault.{{ domain }}:{{ ips.edge }}"
-      - "factures.{{ domain }}:{{ ips.edge }}"
-      - "grafana.{{ domain }}:{{ ips.edge }}"
+      - "vault.{{ domain }}:{{ ips.vip }}"
+      - "factures.{{ domain }}:{{ ips.vip }}"
+      - "grafana.{{ domain }}:{{ ips.vip }}"
 
   loki:
     image: grafana/loki:{{ loki_version }}

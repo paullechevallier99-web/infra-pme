@@ -5,11 +5,14 @@ ansible_python_interpreter: /usr/bin/python3
 domain: lab.internal
 admin_ip: 172.31.19.1       # La VM admin: la seule source autorisée pour SSH
 lan_network: 172.31.0.0/16  # réseau du poste dans la salle
+dns_servers: [1.1.1.1, 8.8.8.8]
 vm_network: 172.31.19.0/24  # sous réseau attribué aux VM
 github_user: paullechevallier99-web
 
 ips:
   edge: 172.31.19.2
+  edge2: 172.31.19.6
+  vip: 172.31.19.10
   apps: 172.31.19.3
   obs: 172.31.19.4
   backup: 172.31.19.5

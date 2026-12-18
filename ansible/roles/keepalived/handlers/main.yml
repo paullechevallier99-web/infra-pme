@@ -1,0 +1,4 @@
+- name: Redémarrer keepalived
+  ansible.builtin.systemd_service:
+    name: keepalived
+    state: restarted

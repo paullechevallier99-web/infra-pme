@@ -31,7 +31,10 @@ scrape_configs:
     static_configs: [{ targets: ["{{ ips.apps }}:9200"], labels: { host: apps } }]
 
   - job_name: traefik
-    static_configs: [{ targets: ["{{ ips.edge }}:8082"], labels: { host: edge } }]
+    static_configs: [
+      { targets: ["{{ ips.edge }}:8082"], labels: { host: edge } }
+      { targets: ["{{ ips.edge2 }}:8082"], labels: { host: edge2 } }
+    ]
 
   - job_name: garage
     static_configs: [{ targets: ["{{ ips.backup }}:3903"], labels: { host: backup } }]
