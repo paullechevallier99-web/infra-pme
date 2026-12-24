@@ -24,18 +24,18 @@ sudo docker compose logs --tail 40 vaultwarden
 
 Les inscriptions sont fermées. Deux façons :
 
-- **Par invitation** : page d'administration `https://vault.lab.internal/admin`, avec le jeton (dans Bitwarden), rubrique **Users**, **Invite user**. Vaultwarden n'envoie pas d'e-mail ici : l'utilisateur crée son compte avec l'adresse invitée.
+- **Par invitation** : page d'administration `https://vault.lab.internal/admin`, avec le jeton (dans le coffre privé), rubrique **Users**, **Invite user**. Vaultwarden n'envoie pas d'e-mail ici : l'utilisateur crée son compte avec l'adresse invitée.
 - **En ouvrant les inscriptions un instant** : `apps_vaultwarden_signups_allowed: true` dans les variables de apps, déployer apps, créer le compte, puis remettre `false` et redéployer.
 
 ## 3. La page d'administration refuse le jeton
 
-Le jeton saisi est le **mot de passe en clair** (dans Bitwarden) ; le coffre Ansible n'en contient que le hachage Argon2. Si le mot de passe est perdu, en générer un nouveau :
+Le jeton saisi est le **mot de passe en clair** (dans le coffre privé) ; le coffre Ansible n'en contient que le hachage Argon2. Si le mot de passe est perdu, en générer un nouveau :
 
 ```
 docker run --rm -it vaultwarden/server:[version de versions.yml] /vaultwarden hash
 ```
 
-Mettre le hachage dans `vault_vaultwarden_admin_token` (`ansible-vault edit`), puis déployer apps. Ranger le nouveau mot de passe dans Bitwarden.
+Mettre le hachage dans `vault_vaultwarden_admin_token` (`ansible-vault edit`), puis déployer apps. Ranger le nouveau mot de passe dans le coffre privé.
 
 ## 4. Un utilisateur a perdu son mot de passe maître
 

@@ -40,7 +40,7 @@ ssh -i ~/.ssh/homelab ops@172.31.19.4 'sudo docker logs --tail 30 obs-prometheus
 curl -s http://172.31.19.4:9090/api/v1/targets | jq -r '.data.activeTargets[].health' | sort | uniq -c
 ```
 
-Une quinzaine de cibles `up`. Dans Grafana, les tableaux de bord se remplissent.
+18 cibles `up`. Dans Grafana, les tableaux de bord se remplissent.
 
 ## Après
 

@@ -15,4 +15,4 @@
 
 ## Vérifier
 
-Dans l'Explore : `sum by (host) (up)` (source Prometheus) affiche les 4 VM ; `{source="journal"}` (source Loki) affiche des lignes.
+Dans l'Explore : `sum by (host) (up)` (source Prometheus) affiche les 5 VM ; `{source="journal"}` (source Loki) affiche des lignes.

@@ -5,7 +5,7 @@
 
 ## 1. Constater, sans effacer les traces
 
-Les journaux des 4 VM sont centralisés sur obs : un attaquant sur une VM ne peut pas effacer ce qui est déjà parti vers Loki. Dans Grafana, Explore, Loki :
+Les journaux des 5 VM sont centralisés sur obs : un attaquant sur une VM ne peut pas effacer ce qui est déjà parti vers Loki. Dans Grafana, Explore, Loki :
 
 ```
 {source="journal"} |~ "Accepted|Failed|Invalid user"      # connexions SSH
@@ -39,7 +39,7 @@ Noter l'heure, les adresses, les comptes : ce sera le post-mortem.
 
 ## 3. Reconstruire
 
-Les 4 VM se reconstruisent depuis le dépôt ([reconstruire-une-vm.md](reconstruire-une-vm.md)) ; pour apps, restaurer une sauvegarde **antérieure** à l'intrusion. Le bastion compromis : [reconstruire-vm-admin.md](reconstruire-vm-admin.md).
+Les 5 VM se reconstruisent depuis le dépôt ([reconstruire-une-vm.md](reconstruire-une-vm.md)) ; pour apps, restaurer une sauvegarde **antérieure** à l'intrusion. Le bastion compromis : [reconstruire-vm-admin.md](reconstruire-vm-admin.md).
 
 ## 4. Considérer les secrets comme compromis
 

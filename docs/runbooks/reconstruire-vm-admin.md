@@ -10,9 +10,9 @@ C'est la **seule VM créée à la main** : elle ne se reconstruit pas par le cod
 | Élément | Où le retrouver |
 |---|---|
 | Le dépôt | GitHub |
-| Le mot de passe du coffre Ansible Vault | Bitwarden |
-| La phrase de passe de la clé `homelab` (ou la clé elle-même) | Bitwarden |
-| Le jeton Proxmox | Bitwarden, ou en recréer un (Proxmox, **Datacenter**, **Permissions**, **Jetons d'API**) |
+| Le mot de passe du coffre Ansible Vault | Coffre privé |
+| La phrase de passe de la clé `homelab` (ou la clé elle-même) | Coffre privé |
+| Le jeton Proxmox | Coffre privé, ou en recréer un (Proxmox, **Datacenter**, **Permissions**, **Jetons d'API**) |
 | `ecole.auto.tfvars` (valeurs de la plateforme) | Copie chiffrée, ou le recopier depuis le modèle `.example` et la fiche d'environnement |
 | L'état Terraform | `terraform.tfstate.vault`, copie chiffrée faite après chaque `apply` |
 
@@ -49,7 +49,7 @@ nano ~/.proxmox_token && chmod 600 ~/.proxmox_token
 echo 'export PROXMOX_VE_API_TOKEN="$(cat ~/.proxmox_token)"' >> ~/.bashrc
 ```
 
-La clé `homelab` : la restaurer depuis sa copie. Si elle est perdue, en créer une nouvelle (`ssh-keygen -t ed25519 -f ~/.ssh/homelab`) : il faudra alors la déposer pour `ops` sur les 4 VM, par la console Proxmox, ou recréer les VM.
+La clé `homelab` : la restaurer depuis sa copie. Si elle est perdue, en créer une nouvelle (`ssh-keygen -t ed25519 -f ~/.ssh/homelab`) : il faudra alors la déposer pour `ops` sur les 5 VM, par la console Proxmox, ou recréer les VM.
 
 L'état Terraform : `ansible-vault decrypt --output ~/infra-pme/terraform/terraform.tfstate ~/terraform.tfstate.vault` (après avoir copié le fichier sur la VM).
 
@@ -63,7 +63,7 @@ L'état Terraform : `ansible-vault decrypt --output ~/infra-pme/terraform/terraf
 
 ```
 cd ~/infra-pme/terraform && terraform plan                    # No changes
-cd ../ansible && ansible all -m ansible.builtin.ping           # pong x4
+cd ../ansible && ansible all -m ansible.builtin.ping           # pong x5
 ansible-playbook playbooks/site.yml --check --diff | tail -5  # changed=0
 ```
 

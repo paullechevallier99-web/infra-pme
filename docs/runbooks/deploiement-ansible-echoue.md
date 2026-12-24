@@ -13,7 +13,7 @@ Le récapitulatif (`PLAY RECAP`) donne la VM ; la tâche en rouge juste au-dessu
 | Bloqué sur « Attendre la connexion SSH » | Idem, ou VM neuve encore au démarrage | Charger la clé ; attendre cloud-init |
 | `Attempting to decrypt but no vault secrets found` | Mot de passe du coffre introuvable | `echo $ANSIBLE_VAULT_PASSWORD_FILE` ; le fichier `~/.ansible/vault_pass_homelab` existe-t-il ? |
 | `vault-ids default,default` | Mot de passe fourni deux fois | Ne pas ajouter `--vault-password-file` : la variable d'environnement suffit |
-| `Decryption failed` | Mauvais mot de passe du coffre | Comparer avec la copie dans Bitwarden |
+| `Decryption failed` | Mauvais mot de passe du coffre | Comparer avec la copie dans le coffre privé |
 | `'xxx' is undefined` | Variable manquante (souvent un secret pas encore dans le coffre) | Ajouter la variable (`ansible-vault edit`), relancer |
 | Erreur dans une tâche `apt` | Dépôt de paquets injoignable, ou verrou apt (mises à jour automatiques en cours) | Attendre et relancer ; tester l'accès à Internet depuis la VM |
 | Erreur dans `docker_compose_v2` | Image introuvable (mauvaise version), ou conteneur qui ne démarre pas | Lire le message ; vérifier la version dans `versions.yml` ; `docker compose logs` sur la VM |

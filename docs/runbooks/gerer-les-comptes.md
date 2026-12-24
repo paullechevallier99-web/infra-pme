@@ -13,7 +13,7 @@ ansible-vault edit inventories/lab/group_vars/all/vault.yml     # ajouter ou rem
 ansible-playbook playbooks/site.yml --limit edge
 ```
 
-Le mot de passe en clair ne doit être conservé que dans Bitwarden. Pour la VM admin, mettre à jour `~/.netrc` (droits 600) si le compte `comptable` change.
+Le mot de passe en clair ne doit être conservé que dans le coffre privé. Pour la VM admin, mettre à jour `~/.netrc` (droits 600) si le compte `comptable` change.
 
 **Vérifier :** `curl -s -n -o /dev/null -w "%{http_code}\n" "https://factures.lab.internal/factures?limit=1"` doit répondre `200`, et `401` sans `-n`.
 

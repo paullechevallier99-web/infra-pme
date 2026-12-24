@@ -10,7 +10,7 @@
 | Un secret du coffre (base, Grafana, restic, Garage, Discord…) | Le service concerné | 2 |
 | Le **mot de passe du coffre** | **Tous** les secrets, et la clé de la CA | 2, 3, 4 |
 | Le jeton Proxmox | Créer et détruire les VM du pool | 5 |
-| La clé `homelab` (et sa phrase de passe) | `root` sur les 4 VM | 6 |
+| La clé `homelab` (et sa phrase de passe) | `root` sur les 5 VM | 6 |
 | La clé privée de la CA | Signer un certificat pour n'importe quel site | 4 |
 | Un secret poussé sur GitHub | Tout le monde l'a vu | 7, puis selon le secret |
 
@@ -40,7 +40,7 @@ cd ~/infra-pme
 ansible-vault rekey ansible/inventories/lab/group_vars/all/vault.yml pki/ca.key pki/wildcard.key
 ```
 
-Mettre le nouveau mot de passe dans `~/.ansible/vault_pass_homelab` et dans Bitwarden. Rechiffrer aussi la copie de l'état Terraform.
+Mettre le nouveau mot de passe dans `~/.ansible/vault_pass_homelab` et dans le coffre privé. Rechiffrer aussi la copie de l'état Terraform.
 
 ## 4. Régénérer la PKI
 
@@ -48,7 +48,7 @@ Si la clé de la CA a pu être lue (directement, ou par le mot de passe du coffr
 
 ## 5. Révoquer le jeton Proxmox
 
-Proxmox, **Datacenter**, **Permissions**, **Jetons d'API** : supprimer le jeton, en créer un nouveau, le mettre dans `~/.proxmox_token` et dans Bitwarden.
+Proxmox, **Datacenter**, **Permissions**, **Jetons d'API** : supprimer le jeton, en créer un nouveau, le mettre dans `~/.proxmox_token` et dans le coffre privé.
 
 ## 6. Remplacer la clé homelab
 
@@ -56,7 +56,7 @@ Proxmox, **Datacenter**, **Permissions**, **Jetons d'API** : supprimer le jeton,
 ssh-keygen -t ed25519 -f ~/.ssh/homelab-neuve
 ```
 
-Déposer la nouvelle clé publique pour `ops` sur les 4 VM (une tâche `authorized_key` dans Ansible, lancée encore avec l'ancienne clé), vérifier la connexion avec la nouvelle, puis retirer l'ancienne des VM et remplacer `~/.ssh/homelab`. Mettre à jour `ssh_public_key_file` pour Terraform.
+Déposer la nouvelle clé publique pour `ops` sur les 5 VM (une tâche `authorized_key` dans Ansible, lancée encore avec l'ancienne clé), vérifier la connexion avec la nouvelle, puis retirer l'ancienne des VM et remplacer `~/.ssh/homelab`. Mettre à jour `ssh_public_key_file` pour Terraform.
 
 ## 7. Un secret poussé sur GitHub
 

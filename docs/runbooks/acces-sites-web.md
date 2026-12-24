@@ -25,12 +25,12 @@ curl -s -o /dev/null -w "grafana : %{http_code}\n" https://grafana.lab.internal/
 | `ERR_PROXY_CONNECTION_FAILED` | Navigateur lancé avec le proxy, mais tunnel fermé | Relancer `ssh -D 1080 -N ops@<ip-tailscale-admin>` |
 | Avertissement de sécurité (`NET::ERR_CERT_AUTHORITY_INVALID`) | La CA interne n'est pas installée sur ce poste | Installer `pki/ca.crt` comme autorité racine de confiance (vérifier l'empreinte SHA-1 `9C:EE:1B:A0:...`) |
 | `NET::ERR_CERT_DATE_INVALID` | Certificat expiré | [renouveler-certificat.md](renouveler-certificat.md) |
-| Fenêtre de connexion qui revient en boucle (bibliothèque) | Mauvais identifiant ou mot de passe | Compte `comptable`, mot de passe dans Bitwarden ; tester depuis la VM admin : `curl -s -n -o /dev/null -w "%{http_code}" https://factures.lab.internal/factures?limit=1` doit répondre `200` |
+| Fenêtre de connexion qui revient en boucle (bibliothèque) | Mauvais identifiant ou mot de passe | Compte `comptable`, mot de passe dans le coffre privé ; tester depuis la VM admin : `curl -s -n -o /dev/null -w "%{http_code}" https://factures.lab.internal/factures?limit=1` doit répondre `200` |
 | `401` ou `429` | Mot de passe refusé, ou limite de débit atteinte | Attendre quelques secondes pour le `429` ; vérifier le mot de passe pour le `401` |
 
 ## 3. Profil de navigateur séparé
 
-Lancé avec `--user-data-dir`, Chrome ouvre un profil **vierge** : pas de mots de passe enregistrés, pas d'extension, et la CA doit être installée dans le magasin **Windows** (pas seulement dans Firefox) pour être reconnue. Copier le mot de passe depuis Bitwarden.
+Lancé avec `--user-data-dir`, Chrome ouvre un profil **vierge** : pas de mots de passe enregistrés, pas d'extension, et la CA doit être installée dans le magasin **Windows** (pas seulement dans Firefox) pour être reconnue. Copier le mot de passe depuis le coffre privé.
 
 ## Vérifier
 

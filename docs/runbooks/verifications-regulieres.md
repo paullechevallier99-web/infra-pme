@@ -18,7 +18,7 @@ Attendu : dépôt à jour et propre, `pong` x5, `{"status":"ok"}`, adresse virtu
 
 | Vérification | Commande | Attendu |
 |---|---|---|
-| Cibles de supervision | `curl -s http://172.31.19.4:9090/api/v1/targets \| jq -r '.data.activeTargets[].health' \| sort \| uniq -c` | Une quinzaine de `up` |
+| Cibles de supervision | `curl -s http://172.31.19.4:9090/api/v1/targets \| jq -r '.data.activeTargets[].health' \| sort \| uniq -c` | 18 `up` |
 | Sauvegarde de la nuit | `ssh ... ops@172.31.19.3 "sudo bash -c 'set -a; . /etc/restic/env; restic snapshots --latest 2'"` | Un snapshot de moins de 24 h |
 | Test de restauration du dimanche | `ssh ... ops@172.31.19.3 'sudo journalctl -u restic-restore-test.service -n 3 --no-pager'` | « Restauration valide » |
 | Dérive | `ansible-playbook playbooks/site.yml --check --diff \| tail -5` | `changed=0` |

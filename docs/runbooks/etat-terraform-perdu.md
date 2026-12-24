@@ -13,7 +13,7 @@ terraform plan
 
 | Constat | Cause | Aller à |
 |---|---|---|
-| Pas de fichier, `state list` vide, le plan veut **créer** 4 VM | État perdu | 2 |
+| Pas de fichier, `state list` vide, le plan veut **créer** 5 VM | État perdu | 2 |
 | Le plan veut **remplacer** une VM que tu n'as pas touchée | État périmé (ancien snapshot de la VM admin, ou VM recréée ailleurs) | 2 |
 | Erreur de lecture du fichier | État corrompu | 2 (copie) ou `terraform.tfstate.backup` |
 | `Error acquiring the state lock` | Une autre commande tourne, ou s'est mal terminée | 4 |

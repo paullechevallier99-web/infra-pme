@@ -8,7 +8,7 @@ resource "proxmox_virtual_environment_vm" "vm" {
   tags      = ["terraform", "infra-pme", each.key]
   on_boot   = true
 
-  # La VM de sauvegarde ne peut pas être supprimée par erreur (voir l'ADR 0003)
+  # La VM de sauvegarde ne peut pas être supprimée par erreur (docs/decisions.md, décision 4)
   protection = each.key == "backup"
 
   clone {

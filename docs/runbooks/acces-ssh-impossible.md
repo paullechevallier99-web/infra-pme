@@ -80,7 +80,7 @@ ssh -o IdentitiesOnly=yes -i ~/.ssh/homelab ops@172.31.19.[X]
 cd ~/infra-pme/ansible && ansible all -m ansible.builtin.ping
 ```
 
-`pong` pour les quatre VM.
+`pong` pour les cinq VM.
 
 ## Remarque : la console Proxmox demande un mot de passe
 
