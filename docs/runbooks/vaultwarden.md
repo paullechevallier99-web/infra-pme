@@ -25,7 +25,7 @@ sudo docker compose logs --tail 40 vaultwarden
 Les inscriptions sont fermées. Deux façons :
 
 - **Par invitation** : page d'administration `https://vault.lab.internal/admin`, avec le jeton (dans Bitwarden), rubrique **Users**, **Invite user**. Vaultwarden n'envoie pas d'e-mail ici : l'utilisateur crée son compte avec l'adresse invitée.
-- **En ouvrant les inscriptions un instant** : `vaultwarden_signups_allowed: true` dans les variables de apps, déployer apps, créer le compte, puis remettre `false` et redéployer.
+- **En ouvrant les inscriptions un instant** : `apps_vaultwarden_signups_allowed: true` dans les variables de apps, déployer apps, créer le compte, puis remettre `false` et redéployer.
 
 ## 3. La page d'administration refuse le jeton
 

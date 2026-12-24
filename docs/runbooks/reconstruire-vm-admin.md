@@ -20,7 +20,7 @@ C'est la **seule VM créée à la main** : elle ne se reconstruit pas par le cod
 
 ## 1. Recréer la VM
 
-Dans Proxmox : cloner le modèle Debian 13 (n° 120) en **clone intégral**, nom `admin`, 2 processeurs, 2 Go, disque de 20 Go. Onglet **Cloud-Init** : utilisateur `ops`, adresse `172.31.19.1/24`, passerelle `172.31.19.254`, DNS `9.9.9.9`, ta clé publique de poste. **Regénérer l'image**, démarrer.
+Dans Proxmox : cloner le modèle Debian 13 (n° 120) en **clone intégral**, nom `admin`, 2 processeurs, 2 Go, disque de 20 Go. Onglet **Cloud-Init** : utilisateur `ops`, adresse `172.31.19.1/24`, passerelle `172.31.19.254`, DNS `1.1.1.1 8.8.8.8`, ta clé publique de poste. **Regénérer l'image**, démarrer.
 
 ## 2. Installer les outils
 

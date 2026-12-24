@@ -1,4 +1,4 @@
-REBUILDABLE = edge apps obs
+REBUILDABLE = edge edge2 apps obs
 .PHONY: help lint check plan-deploy deploy-initial deploy backup restore-test test plan up rebuild
 
 help: ## Affiche cette aide
