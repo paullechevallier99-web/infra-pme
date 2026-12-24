@@ -31,7 +31,7 @@ Durée totale : 6 min 06 s, pour un objectif (RTO) de 60 min. Aucune perte de do
 
 | Action | État |
 |---|---|
-| Vérifier `ssh-add -l` dans les prérequis du runbook de restauration | À faire |
-| Lister les snapshots et choisir celui qui précède immédiatement l'incident | À faire |
-| Afficher le nombre de factures restaurées dans `restore-prod.sh` | À faire |
-| Passer la VM admin au fuseau Europe/Paris | À faire |
+| Vérifier `ssh-add -l` dans les prérequis du runbook de restauration | Fait |
+| Lister les snapshots et choisir celui qui précède immédiatement l'incident | Fait |
+| Afficher le nombre de factures restaurées dans `restore-prod.sh` | Fait |
+| Passer la VM admin au fuseau Europe/Paris | Fait |

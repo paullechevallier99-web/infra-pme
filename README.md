@@ -16,7 +16,7 @@ Projet réalisé pour l'épreuve E6 du BTS SIO, option SISR, sur la plateforme P
 | Détection d'une panne (alerte Discord) | 5 min | **moins de 3 min 30 s** |
 | Perte de données maximale (RPO) | 24 h | Sauvegarde chaque nuit, test de restauration chaque semaine |
 | Reconstruction | Depuis ce dépôt | Les 4 VM recréées par Terraform, configurées par Ansible |
-| Images vulnérables bloquées par la CI avant la production | — | 2 (faille système, puis faille d'une bibliothèque) |
+| Images vulnérables bloquées par la CI avant la production | — | 3 (faille système, puis deux failles de bibliothèques, dont pypdf en décembre 2026) |
 
 Le détail de l'exercice de reprise est dans [`docs/postmortems/2026-11-09-exercice-pra.md`](docs/postmortems/2026-11-09-exercice-pra.md).
 
@@ -88,7 +88,7 @@ make deploy              # déploiement complet
 | `ansible/` | 8 rôles : `common`, `docker`, `agents`, `edge`, `apps`, `garage`, `backup`, `observability` ; inventaire ; secrets chiffrés |
 | `app/` | Application factures : API, worker, migrations de la base, tests |
 | `pki/` | Autorité de certification interne (clés privées chiffrées) |
-| `docs/` | Runbooks et post-mortem |
+| `docs/` | Runbooks, post-mortem, journal des décisions (`decisions.md`) |
 | `.github/workflows/` | Intégration continue |
 
 ## Sécurité
