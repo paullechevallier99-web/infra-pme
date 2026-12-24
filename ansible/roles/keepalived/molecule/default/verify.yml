@@ -1,0 +1,34 @@
+- name: Vérifier le résultat du rôle keepalived
+  hosts: all
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Tester la syntaxe de la configuration
+      ansible.builtin.command: keepalived --config-test
+      changed_when: false
+
+    - name: Lire la configuration déposée
+      ansible.builtin.slurp:
+        src: /etc/keepalived/keepalived.conf
+      register: keepalived_conf
+
+    - name: La priorité et l'adresse virtuelle sont celles attendues
+      ansible.builtin.assert:
+        that:
+          - "'priority 150' in (keepalived_conf.content | b64decode)"
+          - "'172.31.19.10/24' in (keepalived_conf.content | b64decode)"
+
+    - name: Lire l'état des services
+      ansible.builtin.service_facts:
+
+    - name: Le service keepalived est actif
+      ansible.builtin.assert:
+        that: ansible_facts.services['keepalived.service'].state == 'running'
+
+    - name: Seul dans son groupe, le conteneur prend l'adresse virtuelle
+      ansible.builtin.command: ip -br address
+      register: keepalived_ip
+      changed_when: false
+      retries: 10
+      delay: 2
+      until: "'172.31.19.10' in keepalived_ip.stdout"

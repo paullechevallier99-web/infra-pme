@@ -2,13 +2,16 @@
   ansible.builtin.apt:
     name: keepalived
     state: present
+    update_cache: true
+    cache_valid_time: 3600
 
 - name: Autoriser VRRP depuis l'autre edge
   community.general.ufw:
     rule: allow
     proto: vrrp
-    src: "{{ hostvars[item].ansible_host }}"
-  loop: "{{ groups['edge'] | difference([inventory_hostname]) }}"
+    src: "{{ item }}"
+  loop: "{{ keepalived_peers }}"
+  when: keepalived_manage_firewall
 
 - name: Déposer la configuration de keepalived
   ansible.builtin.template:

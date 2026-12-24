@@ -27,7 +27,7 @@ restore-test: ## Lance un test de restauration sur la VM apps
 	cd ansible && ansible apps -b -m ansible.builtin.systemd_service -a "name=restic-restore-test.service state=started"
 
 test: ## Lance les tests Molecule de tous les rôles (long)
-	set -e; for r in common docker edge apps garage backup agents observability; do \
+	set -e; for r in common docker edge keepalived apps garage backup agents observability; do \
 	  (cd ansible/roles/$$r && molecule test); \
 	done
 

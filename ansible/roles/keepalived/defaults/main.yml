@@ -1,0 +1,8 @@
+# Priorité VRRP : la plus haute porte l'adresse virtuelle (edge 150, edge2 100 dans hosts.yml)
+keepalived_priority: 100
+# Adresse d'émission des annonces VRRP ; remplacée par l'IP du conteneur dans le test Molecule
+keepalived_src_ip: "{{ ansible_host }}"
+# Voisins VRRP : l'adresse des autres VM du groupe edge ; remplacée par une adresse factice dans le test
+keepalived_peers: "{{ groups['edge'] | difference([inventory_hostname]) | map('extract', hostvars, 'ansible_host') | list }}"
+# Règle UFW pour VRRP ; désactivée dans le test Molecule, où UFW n'est pas installé
+keepalived_manage_firewall: true

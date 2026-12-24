@@ -20,10 +20,10 @@ vrrp_instance VI_EDGE {
   virtual_router_id 19
   priority {{ keepalived_priority }}
   advert_int 1
-  unicast_src_ip {{ ansible_host }}
+  unicast_src_ip {{ keepalived_src_ip }}
   unicast_peer {
-{% for h in groups['edge'] | difference([inventory_hostname]) %}
-    {{ hostvars[h].ansible_host }}
+{% for p in keepalived_peers %}
+    {{ p }}
 {% endfor %}
   }
   virtual_ipaddress {

@@ -1,0 +1,18 @@
+- name: Appliquer le rôle keepalived
+  hosts: all
+  become: true
+  vars:
+    ips: { vip: 172.31.19.10 }
+    keepalived_priority: 150
+    keepalived_src_ip: "{{ ansible_facts['default_ipv4']['address'] }}"
+    keepalived_peers: [192.0.2.10]        # adresse de documentation, ne répond jamais
+    keepalived_manage_firewall: false     # pas d'UFW dans le conteneur
+  pre_tasks:
+    - name: Installer curl, utilisé par le script de vérification (installé par common sur les VM)
+      ansible.builtin.apt:
+        name: curl
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+  roles:
+    - role: keepalived
