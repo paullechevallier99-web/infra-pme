@@ -4,7 +4,8 @@ ansible_python_interpreter: /usr/bin/python3
 
 domain: lab.internal
 admin_ip: 172.31.19.1       # La VM admin: la seule source autorisée pour SSH
-lan_network: 172.31.0.0/16  # réseau du poste dans la salle
+lan_network: "{{ vault_lan_network }}"  # réseau du poste dans la salle
+infra_network: "{{ vault_infra_network }}" # réseau "Infra" de l'école
 dns_servers: [1.1.1.1, 8.8.8.8]
 vm_network: 172.31.19.0/24  # sous réseau attribué aux VM
 github_user: paullechevallier99-web

@@ -1,5 +1,5 @@
-proxmox_endpoint = "https://172.31.114.1:8006/"
-node_name        = "pve-5"
+proxmox_endpoint = "https://<adresse-api-proxmox>:8006/"
+node_name        = "<nœud-proxmox>"
 pool_id          = "P.L"
 template_id      = 120
 datastore_id     = "local-lvm"
