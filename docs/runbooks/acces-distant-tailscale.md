@@ -1,16 +1,16 @@
 # L'accès à distance par Tailscale ne fonctionne plus
 
-**Quand l'utiliser :** depuis l'extérieur de l'école, impossible de joindre la VM admin (`100.88.14.33`), Proxmox (`100.79.210.24`), ou les sites `*.lab.internal`.
+**Quand l'utiliser :** depuis l'extérieur de l'école, impossible de joindre la VM admin (`<ip-tailscale-admin>`), Proxmox (`<ip-tailscale-proxmox>`), ou les sites `*.lab.internal`.
 **Impact :** plus d'administration à distance. Depuis le réseau de l'école, tout reste accessible.
 
 ## 1. Identifier ce qui ne passe pas
 
 | Symptôme | Aller à |
 |---|---|
-| `ssh ops@100.88.14.33` : délai dépassé | 2 |
+| `ssh ops@<ip-tailscale-admin>` : délai dépassé | 2 |
 | SSH vers la VM admin fonctionne, mais pas les sites web | 3 |
-| Proxmox (`100.79.210.24`) injoignable | 4 |
-| Le jury ne peut pas se connecter | [acces-jury.md](acces-jury.md) |
+| Proxmox (`<ip-tailscale-proxmox>`) injoignable | 4 |
+| Le jury ne peut pas se connecter | Procédure privée, hors du dépôt |
 
 ## 2. La VM admin est injoignable par Tailscale
 
@@ -47,7 +47,7 @@ Test sur le PC (PowerShell) : `Test-NetConnection 172.31.19.2 -Port 443` doit in
 **b. Le proxy SOCKS** : toujours disponible, sans aucune configuration.
 
 ```
-ssh -D 1080 -N ops@100.88.14.33
+ssh -D 1080 -N ops@<ip-tailscale-admin>
 "C:\Program Files\Google\Chrome\Application\chrome.exe" --proxy-server="socks5://localhost:1080" --user-data-dir="%TEMP%\chrome-admin"
 ```
 
@@ -55,12 +55,12 @@ Test sans navigateur : `curl.exe -sk --socks5-hostname localhost:1080 https://fa
 
 ## 4. Proxmox injoignable par Tailscale
 
-`proxmox-acces` est une machine **partagée par l'école** (réseau de Jimmy). Si elle est absente ou `offline` dans `tailscale status`, le problème est de son côté : le signaler à l'enseignant. Depuis l'école, Proxmox reste accessible à `https://172.31.114.1:8006`.
+`proxmox-acces` est une machine **partagée par l'école**. Si elle est absente ou `offline` dans `tailscale status`, le problème est de son côté : le signaler à l'enseignant. Depuis l'école, Proxmox reste accessible à `https://<adresse-api-proxmox>:8006`.
 
 ## Vérifier
 
 ```
-ssh ops@100.88.14.33 hostname                    # admin
+ssh ops@<ip-tailscale-admin> hostname                    # admin
 curl.exe -sk https://factures.lab.internal/healthz   # si la route Tailscale est active
 ```
 

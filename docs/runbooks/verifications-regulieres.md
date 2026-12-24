@@ -8,10 +8,11 @@
 cd ~/infra-pme && git pull && git status
 cd ansible && ansible all -m ansible.builtin.ping
 curl -s https://factures.lab.internal/healthz; echo
+for ip in 2 6; do ssh -i ~/.ssh/homelab ops@172.31.19.$ip "hostname; ip -br a | grep -c 172.31.19.10"; done
 curl -s http://172.31.19.4:9090/api/v1/alerts | jq -r '.data.alerts[] | "\(.state)  \(.labels.alertname)"'
 ```
 
-Attendu : dépôt à jour et propre, `pong` x4, `{"status":"ok"}`, aucune alerte.
+Attendu : dépôt à jour et propre, `pong` x5, `{"status":"ok"}`, adresse virtuelle sur edge seulement (`1` pour edge, `0` pour edge2), aucune alerte.
 
 ## Chaque semaine (10 minutes)
 

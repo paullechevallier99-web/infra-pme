@@ -13,14 +13,18 @@ Depuis la VM admin :
 
 | Résultat | Maillon en cause | Aller à |
 |---|---|---|
-| Pas de connexion à 172.31.19.2 | edge ou Traefik | 2a |
+| Pas de connexion à 172.31.19.10 (adresse virtuelle) | edge et edge2, Traefik ou keepalived | 2a |
 | Erreur de certificat | Certificat expiré ou mauvais | 2b |
 | 404 | Route Traefik | 2c |
 | 502 ou 504 | Le service derrière Traefik | 2d |
 
 ## 2. Résoudre
 
-**2a. Traefik.** Sur edge :
+**2a. Traefik et l'adresse virtuelle.** D'abord, quelle VM porte l'adresse virtuelle ? Si aucune, ou les deux : [bascule-point-d-entree.md](bascule-point-d-entree.md).
+
+    for ip in 2 6; do ssh -i ~/.ssh/homelab ops@172.31.19.$ip "hostname; ip -br a | grep 172.31.19.10"; done
+
+Puis, sur la VM qui la porte :
 
     sudo docker ps --format "{{.Names}}  {{.Status}}" | grep traefik
     sudo docker logs --tail 30 edge-traefik-1
@@ -30,7 +34,7 @@ Relancer : `sudo docker compose -f /opt/edge/compose.yml up -d`.
 **2b. Certificat.** [renouveler-certificat.md](renouveler-certificat.md).
 
 **2c. Route absente.** Sur edge : `sudo cat /opt/edge/dynamic/routes.yml`. Redéployer edge si
-le fichier diffère du dépôt (`ansible-playbook playbooks/site.yml --limit edge`).
+le fichier diffère du dépôt (`ansible-playbook playbooks/site.yml --limit edge:edge2`).
 
 **2d. Service arrêté.** Traefik répond mais ne joint pas le service. Sur apps (ou obs pour Grafana) :
 

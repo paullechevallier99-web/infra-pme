@@ -1,4 +1,4 @@
-# Reconstruire une VM perdue (edge, apps ou obs)
+# Reconstruire une VM perdue (edge, edge2, apps ou obs)
 
 **Quand l'utiliser :** une VM est détruite, irrécupérable, ou dans un état inconnu (après une
 modification non maîtrisée).
@@ -7,7 +7,8 @@ pour apps, restauration comprise).
 
 | VM | Adresse | Données à restaurer après |
 |---|---|---|
-| edge | 172.31.19.2 | Aucune |
+| edge | 172.31.19.2 | Aucune (edge2 porte l'adresse virtuelle pendant ce temps) |
+| edge2 | 172.31.19.6 | Aucune (pas incluse dans `make rebuild` : utiliser ce runbook) |
 | apps | 172.31.19.3 | Oui : [restauration.md](restauration.md) |
 | obs | 172.31.19.4 | Aucune (l'historique des métriques et journaux est perdu ; les tableaux de bord reviennent) |
 

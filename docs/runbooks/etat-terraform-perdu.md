@@ -33,7 +33,7 @@ Si le plan affiche **No changes** : terminé. Terraform garde aussi `terraform.t
 Terraform peut **réapprendre** qu'une VM existante lui appartient. Pour chaque VM (identifiants : edge 996, apps 997, obs 998, backup 999) :
 
 ```
-terraform import 'proxmox_virtual_environment_vm.vm["apps"]' pve-3/997
+terraform import 'proxmox_virtual_environment_vm.vm["apps"]' <nœud-proxmox>/997
 ```
 
 (Le format exact de l'identifiant à importer dépend du fournisseur bpg/proxmox : vérifier sa documentation avant.) Puis `terraform plan` : quelques différences de réglages sont possibles ; aucune ne doit être un **remplacement**. Si c'est le cas, ne rien appliquer et comparer le code aux réglages réels.

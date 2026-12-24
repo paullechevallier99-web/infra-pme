@@ -16,7 +16,7 @@ Le message Discord indique `job` (le type de cible) et `instance` (adresse et po
 | node | La VM entière, ou son node_exporter (port 9100) |
 | cadvisor | L'agent des conteneurs (port 8080) |
 | factures-api, factures-worker | L'application, sur apps |
-| traefik | Les métriques de Traefik, sur edge |
+| traefik | Les métriques de Traefik, sur edge ou edge2 (voir la cible) |
 | garage | Garage, sur backup |
 
 ## 2. La VM répond-elle ?

@@ -26,7 +26,7 @@ ping -c 3 172.31.19.[X]
 ```
 
 - **Pas de réponse au ping** : dans l'interface Proxmox, vérifier que la VM est démarrée (`running`). Éteinte : la démarrer. Démarrée mais muette : ouvrir sa **console** (bouton Console, noVNC) et voir [vm-ne-demarre-pas.md](vm-ne-demarre-pas.md).
-- **Ping OK mais SSH muet** : le pare-feu de la VM ignore ta source. Les VM n'acceptent SSH **que depuis la VM admin** (172.31.19.1) : depuis ton PC, il faut passer par le bastion (`ssh -J ops@100.88.14.33 ops@172.31.19.[X]`).
+- **Ping OK mais SSH muet** : le pare-feu de la VM ignore ta source. Les VM n'acceptent SSH **que depuis la VM admin** (172.31.19.1) : depuis ton PC, il faut passer par le bastion (`ssh -J ops@<ip-tailscale-admin> ops@172.31.19.[X]`).
 - **Depuis la VM admin elle-même** : par la console Proxmox de la VM visée, `sudo ufw status` doit montrer `22/tcp ALLOW 172.31.19.1`.
 
 ## 3. Connexion refusée (refused)

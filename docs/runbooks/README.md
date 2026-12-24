@@ -1,5 +1,7 @@
 # Runbooks
 
+> Les adresses propres à l’école sont écrites `<ip-tailscale-admin>`, `<ip-tailscale-proxmox>`, `<adresse-api-proxmox>` et `<nœud-proxmox>` : les vraies valeurs sont dans le coffre privé.
+
 Un runbook est une procédure écrite et testée pour une situation précise : on la suit le jour de l'incident, au lieu d'improviser. Chacun suit le même plan : quand l'utiliser, impact, diagnostic (constat, cause, résolution), vérification, et ce qu'il faut faire après.
 
 ## Par alerte
@@ -25,13 +27,13 @@ Un runbook est une procédure écrite et testée pour une situation précise : o
 | Une VM ne démarre pas, ou démarre sans réseau | [vm-ne-demarre-pas.md](vm-ne-demarre-pas.md) |
 | Plus d'accès à distance par Tailscale | [acces-distant-tailscale.md](acces-distant-tailscale.md) |
 | Les sites ne s'ouvrent pas dans le navigateur | [acces-sites-web.md](acces-sites-web.md) |
-| Ouvrir, tester, dépanner et révoquer l'accès du jury | [acces-jury.md](acces-jury.md) |
+| L'adresse virtuelle ne bascule pas, ou n'est portée par aucune VM (ou par les deux) | [bascule-point-d-entree.md](bascule-point-d-entree.md) |
 
 ### Reconstruire et restaurer
 
 | Situation | Runbook |
 |---|---|
-| Recréer edge, apps ou obs | [reconstruire-une-vm.md](reconstruire-une-vm.md) |
+| Recréer edge, edge2, apps ou obs | [reconstruire-une-vm.md](reconstruire-une-vm.md) |
 | Recréer la VM admin (le bastion) | [reconstruire-vm-admin.md](reconstruire-vm-admin.md) |
 | Recréer la VM backup | [reconstruire-vm-backup.md](reconstruire-vm-backup.md) |
 | Perte de toute la plateforme Proxmox | [perte-plateforme-proxmox.md](perte-plateforme-proxmox.md) |
