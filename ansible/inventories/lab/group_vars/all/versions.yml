@@ -24,4 +24,4 @@ cadvisor_version: "v0.55.1"
 traefik_version: "v3.7.18"
 # renovate: datasource=docker depName=postgres
 postgres_version: "16-alpine"
-factures_version: "1c3f48e"
+factures_version: "0ba911b"
