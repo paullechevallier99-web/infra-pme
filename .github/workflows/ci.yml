@@ -93,7 +93,7 @@ jobs:
       - name: Installer Terraform
         uses: hashicorp/setup-terraform@v4
         with:
-          terraform_version: "v1.17.2"
+          terraform_version: "v1.17.3"
 
       - name: Vérifier la mise en forme de Terraform
         working-directory: terraform
